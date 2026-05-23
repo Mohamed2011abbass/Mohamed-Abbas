@@ -1,0 +1,2184 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>محمد أحمد عباس | مطور ويب مبدع</title>
+
+    <!-- ========== إضافات PWA ========== -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#0a0f1e" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="M.A.Abbas" />
+    <link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
+    <!-- ================================= -->
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* باقي الـ CSS الخاص بك بالكامل (لم يتغير) */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Tajawal", "Segoe UI", sans-serif;
+        background-color: var(--bg-primary);
+        color: var(--text-primary);
+        transition:
+          background-color 0.3s ease,
+          color 0.2s ease;
+        line-height: 1.6;
+      }
+
+      /* Preloader */
+      .preloader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--bg-primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        transition:
+          opacity 0.5s,
+          visibility 0.5s;
+      }
+      .preloader.hide {
+        opacity: 0;
+        visibility: hidden;
+      }
+      .loader {
+        width: 50px;
+        height: 50px;
+        border: 5px solid #f3f3f3;
+        border-top: 5px solid var(--primary-color);
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* CSS Variables */
+      :root {
+        --primary-color: #ffd700;
+        --primary-dark: #e6b800;
+        --bg-primary: #ffffff;
+        --bg-secondary: #f8f9fa;
+        --text-primary: #1e2a3a;
+        --text-secondary: #4a5568;
+        --border-color: #e2e8f0;
+        --card-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.1);
+        --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+
+      [data-theme="dark"] {
+        --bg-primary: #0f172a;
+        --bg-secondary: #1e293b;
+        --text-primary: #f1f5f9;
+        --text-secondary: #cbd5e1;
+        --border-color: #334155;
+        --card-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.5);
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      .container {
+        width: 90%;
+        max-width: 1280px;
+        margin: auto;
+        padding: 0 20px;
+      }
+
+      /* Theme Toggle */
+      .theme-switch-wrapper {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        z-index: 1020;
+        background: var(--bg-secondary);
+        padding: 5px 12px;
+        border-radius: 40px;
+        box-shadow: var(--card-shadow);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        backdrop-filter: blur(5px);
+      }
+      .theme-switch {
+        position: relative;
+        display: inline-block;
+        width: 55px;
+        height: 28px;
+      }
+      .theme-switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        transition: 0.4s;
+        border-radius: 34px;
+      }
+      .slider:before {
+        position: absolute;
+        content: "🌙";
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 22px;
+        width: 22px;
+        left: 3px;
+        bottom: 3px;
+        background-color: white;
+        transition: 0.4s;
+        border-radius: 50%;
+        font-size: 12px;
+      }
+      input:checked + .slider {
+        background-color: var(--primary-color);
+      }
+      input:checked + .slider:before {
+        content: "☀️";
+        transform: translateX(27px);
+      }
+
+      /* Navbar */
+      .navbar {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: var(--bg-primary);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+        z-index: 1000;
+        transition: var(--transition);
+      }
+      .nav-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 2rem;
+        max-width: 1280px;
+        margin: auto;
+      }
+      .nav-logo a {
+        font-size: 1.7rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--primary-color), #ffaa00);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        text-decoration: none;
+      }
+      .nav-menu {
+        display: flex;
+        gap: 2rem;
+      }
+      .nav-link {
+        color: var(--text-primary);
+        text-decoration: none;
+        font-weight: 600;
+        transition: var(--transition);
+      }
+      .nav-link:hover {
+        color: var(--primary-color);
+        transform: translateY(-2px);
+      }
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+      }
+      .bar {
+        width: 26px;
+        height: 3px;
+        background: var(--text-primary);
+        margin: 3px 0;
+        transition: 0.3s;
+      }
+      /* Hero */
+      .hero {
+        padding: 9rem 0 5rem;
+        background: linear-gradient(
+          135deg,
+          var(--bg-primary) 0%,
+          var(--bg-secondary) 100%
+        );
+      }
+      .hero-container {
+        display: flex;
+        align-items: center;
+        gap: 3rem;
+        flex-wrap: wrap;
+      }
+      .hero-content {
+        flex: 1;
+      }
+      .hero-title {
+        font-size: 3.2rem;
+        font-weight: 800;
+        margin-bottom: 1rem;
+      }
+      .highlight {
+        color: var(--primary-color);
+      }
+      .typed-text {
+        border-left: 3px solid var(--primary-color);
+        padding-right: 5px;
+      }
+      .hero-description {
+        font-size: 1.2rem;
+        color: var(--text-secondary);
+        margin: 1.5rem 0;
+      }
+      .btn {
+        display: inline-block;
+        padding: 0.8rem 1.8rem;
+        border-radius: 50px;
+        font-weight: 600;
+        transition: var(--transition);
+        text-decoration: none;
+      }
+      .btn-primary {
+        background: var(--primary-color);
+        color: #1e2a3a;
+      }
+      .btn-primary:hover {
+        background: var(--primary-dark);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      }
+      .btn-secondary {
+        border: 2px solid var(--primary-color);
+        color: var(--primary-color);
+      }
+      .btn-secondary:hover {
+        background: var(--primary-color);
+        color: #1e2a3a;
+        transform: translateY(-3px);
+      }
+      .hero-image {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+      }
+      .image-placeholder {
+        width: 280px;
+        height: 280px;
+        border-radius: 50%;
+        background: linear-gradient(45deg, var(--primary-color), #ff8c00);
+        padding: 5px;
+        animation: floating 4s ease-in-out infinite;
+      }
+      .profile-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+        transition: transform 0.3s;
+      }
+      .profile-img:hover {
+        transform: scale(1.02);
+      }
+      @keyframes floating {
+        0% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-12px);
+        }
+        100% {
+          transform: translateY(0px);
+        }
+      }
+      /* sections */
+      section {
+        padding: 5rem 0;
+      }
+      .section-title {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 3rem;
+        position: relative;
+      }
+      .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: -12px;
+        right: 50%;
+        transform: translateX(50%);
+        width: 80px;
+        height: 4px;
+        background: var(--primary-color);
+        border-radius: 4px;
+      }
+      /* about */
+      .about-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+      }
+      .about-info {
+        background: var(--bg-secondary);
+        padding: 2rem;
+        border-radius: 24px;
+        box-shadow: var(--card-shadow);
+      }
+      .info-item {
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--border-color);
+        padding: 0.8rem 0;
+      }
+      /* skills */
+      .skills-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+      }
+      .skill-category {
+        background: var(--bg-secondary);
+        padding: 1.8rem;
+        border-radius: 24px;
+        backdrop-filter: blur(4px);
+      }
+      .skill {
+        margin: 1.2rem 0;
+      }
+      .skill-name {
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+      .skill-bar {
+        background: #e2e8f0;
+        border-radius: 20px;
+        height: 12px;
+        overflow: hidden;
+      }
+      .skill-level {
+        width: 0%;
+        height: 100%;
+        background: var(--primary-color);
+        border-radius: 20px;
+        transition: width 1s ease-out;
+      }
+      /* project filters */
+      .filter-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-bottom: 2.5rem;
+        flex-wrap: wrap;
+      }
+      .filter-btn {
+        background: transparent;
+        border: 2px solid var(--primary-color);
+        padding: 0.5rem 1.5rem;
+        border-radius: 40px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+        color: var(--text-primary);
+      }
+      .filter-btn.active,
+      .filter-btn:hover {
+        background: var(--primary-color);
+        color: #1e2a3a;
+      }
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 2rem;
+      }
+      .project-card {
+        background: var(--bg-secondary);
+        border-radius: 24px;
+        overflow: hidden;
+        transition: var(--transition);
+        box-shadow: var(--card-shadow);
+      }
+      .project-card:hover {
+        transform: translateY(-12px);
+      }
+      .project-image img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+      }
+      .project-info {
+        padding: 1.5rem;
+      }
+      .project-technologies span {
+        background: rgba(255, 215, 0, 0.2);
+        padding: 0.2rem 0.7rem;
+        border-radius: 20px;
+        margin-left: 0.5rem;
+        font-size: 0.8rem;
+      }
+      .project-link {
+        color: var(--primary-color);
+        font-weight: bold;
+        text-decoration: none;
+      }
+      /* contact */
+      .contact-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2.5rem;
+      }
+      .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin: 1rem 0;
+      }
+      .contact-item i {
+        width: 30px;
+        color: var(--primary-color);
+        font-size: 1.4rem;
+      }
+      .social-links {
+        display: flex;
+        gap: 1rem;
+        margin-top: 2rem;
+      }
+      .social-links a {
+        background: var(--primary-color);
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #1e2a3a;
+        font-size: 1.3rem;
+        transition: 0.2s;
+      }
+      .social-links a:hover {
+        transform: translateY(-6px);
+        background: #ffc107;
+      }
+      .contact-form {
+        background: var(--bg-secondary);
+        padding: 2rem;
+        border-radius: 28px;
+      }
+      .form-group {
+        margin-bottom: 1.2rem;
+      }
+      input,
+      textarea {
+        width: 100%;
+        padding: 0.8rem;
+        border-radius: 16px;
+        border: 1px solid var(--border-color);
+        background: var(--bg-primary);
+        color: var(--text-primary);
+        font-family: inherit;
+      }
+      .toast-msg {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: var(--primary-color);
+        color: #1e2a3a;
+        padding: 12px 24px;
+        border-radius: 40px;
+        font-weight: bold;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        z-index: 1100;
+        transform: translateX(200%);
+        transition: 0.3s;
+      }
+      .toast-msg.show {
+        transform: translateX(0);
+      }
+      .back-to-top {
+        position: fixed;
+        bottom: 25px;
+        left: 25px;
+        background: var(--primary-color);
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #1e2a3a;
+        font-size: 1.5rem;
+        cursor: pointer;
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.2s;
+        z-index: 990;
+        box-shadow: var(--card-shadow);
+      }
+      .back-to-top.show {
+        opacity: 1;
+        visibility: visible;
+      }
+      .footer {
+        background: var(--bg-secondary);
+        text-align: center;
+        padding: 2rem;
+        margin-top: 2rem;
+      }
+      @media (max-width: 900px) {
+        .hero-title {
+          font-size: 2.3rem;
+        }
+        .about-content,
+        .contact-container {
+          grid-template-columns: 1fr;
+        }
+        .nav-menu {
+          position: absolute;
+          top: 70px;
+          right: -100%;
+          flex-direction: column;
+          background: var(--bg-primary);
+          width: 70%;
+          padding: 2rem;
+          border-radius: 20px;
+          box-shadow: var(--card-shadow);
+          transition: 0.3s;
+        }
+        .nav-menu.active {
+          right: 20px;
+        }
+        .hamburger {
+          display: flex;
+        }
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: 0.7s ease;
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      [data-theme="dark"] .skill-bar {
+        background: #334155;
+      }
+      .chatbot-container {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        z-index: 9999;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      .chatbot-toggle {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+        color: white;
+        font-size: 24px;
+      }
+
+      .chatbot-toggle:hover {
+        transform: scale(1.1);
+        box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+      }
+
+      .chatbot-window {
+        position: fixed;
+        bottom: 100px;
+        right: 25px;
+        width: 380px;
+        height: 500px;
+        background: var(--bg-card, #ffffff);
+        border-radius: 20px;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        display: none;
+        flex-direction: column;
+        overflow: hidden;
+        animation: slideUp 0.3s ease;
+        z-index: 9998;
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .chatbot-window.active {
+        display: flex;
+      }
+
+      .chatbot-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 15px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: bold;
+      }
+
+      .chatbot-header h3 {
+        margin: 0;
+        font-size: 18px;
+      }
+
+      .chatbot-close {
+        cursor: pointer;
+        font-size: 20px;
+        transition: 0.2s;
+      }
+
+      .chatbot-close:hover {
+        transform: scale(1.2);
+      }
+
+      .chatbot-messages {
+        flex: 1;
+        overflow-y: auto;
+        padding: 15px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        background: var(--bg-secondary, #f8f9fa);
+      }
+
+      .message {
+        max-width: 80%;
+        padding: 10px 14px;
+        border-radius: 18px;
+        font-size: 14px;
+        line-height: 1.4;
+        animation: messageSlide 0.3s ease;
+      }
+
+      @keyframes messageSlide {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .bot-message {
+        background: var(--bg-primary, #ffffff);
+        color: var(--text-primary, #1e2a3a);
+        align-self: flex-start;
+        border-bottom-left-radius: 5px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+      }
+
+      .user-message {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        align-self: flex-end;
+        border-bottom-right-radius: 5px;
+      }
+
+      .chatbot-input-area {
+        display: flex;
+        padding: 12px;
+        background: var(--bg-card, #ffffff);
+        border-top: 1px solid var(--border-color, #e2e8f0);
+        gap: 8px;
+      }
+
+      .chatbot-input-area input {
+        flex: 1;
+        padding: 10px 15px;
+        border: 1px solid var(--border-color, #e2e8f0);
+        border-radius: 25px;
+        outline: none;
+        font-family: inherit;
+        background: var(--bg-primary, #ffffff);
+        color: var(--text-primary, #1e2a3a);
+      }
+
+      .chatbot-input-area input:focus {
+        border-color: #667eea;
+      }
+
+      .chatbot-input-area button {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 25px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.2s;
+      }
+
+      .chatbot-input-area button:hover {
+        transform: scale(1.05);
+      }
+
+      .typing-indicator {
+        display: flex;
+        gap: 4px;
+        padding: 10px 14px;
+        background: var(--bg-primary, #ffffff);
+        border-radius: 18px;
+        align-self: flex-start;
+        width: fit-content;
+      }
+
+      .typing-indicator span {
+        width: 8px;
+        height: 8px;
+        background: #667eea;
+        border-radius: 50%;
+        animation: typing 1.4s infinite;
+      }
+
+      .typing-indicator span:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .typing-indicator span:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+      /* ========== Page Transitions ========== */
+      /* تأثير التلاشي عند تغيير الصفحات */
+      .page-transition {
+        animation: pageFade 0.5s ease-out;
+      }
+
+      @keyframes pageFade {
+        0% {
+          opacity: 0;
+          transform: translateY(15px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* تأثير التحميل بين الروابط */
+      .transition-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--primary-color);
+        z-index: 9999;
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform 0.4s ease-out;
+        pointer-events: none;
+      }
+
+      .transition-overlay.active {
+        transform: scaleX(1);
+        transform-origin: left;
+      }
+
+      @keyframes typing {
+        0%,
+        60%,
+        100% {
+          transform: translateY(0);
+          opacity: 0.4;
+        }
+        30% {
+          transform: translateY(-10px);
+          opacity: 1;
+        }
+      }
+
+      @media (max-width: 500px) {
+        .chatbot-window {
+          width: calc(100vw - 40px);
+          right: 20px;
+          left: 20px;
+          bottom: 90px;
+          height: 450px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="preloader" id="preloader">
+      <div class="loader"></div>
+    </div>
+
+    <div class="theme-switch-wrapper">
+      <span class="theme-toggle-text"><i class="fas fa-moon"></i></span>
+      <label class="theme-switch">
+        <input type="checkbox" id="theme-checkbox" />
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-logo"><a href="#">M.A.Abbas</a></div>
+        <div class="nav-menu" id="nav-menu">
+          <a href="#home" class="nav-link">الرئيسية</a>
+          <a href="#about" class="nav-link">نبذة</a>
+          <a href="#skills" class="nav-link">المهارات</a>
+          <a href="#projects" class="nav-link">المشاريع</a>
+          <a href="#contact" class="nav-link">التواصل</a>
+        </div>
+        <div class="hamburger" id="hamburger">
+          <span class="bar"></span><span class="bar"></span
+          ><span class="bar"></span>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <!-- Hero -->
+      <section id="home" class="hero">
+        <div class="container hero-container">
+          <div class="hero-content">
+            <h1 class="hero-title">
+              مرحباً، أنا <span class="highlight typed-text"></span>
+            </h1>
+            <p class="hero-description">
+              مطور واجهات ويب ومصمم تجارب مستخدم مبدع، أحول الأفكار إلى تجارب
+              رقمية استثنائية تجمع بين الجمال والأداء.
+            </p>
+            <div class="hero-buttons">
+              <a href="#projects" class="btn btn-primary">أعمالي</a>
+              <a href="#contact" class="btn btn-secondary">تواصل معي</a>
+            </div>
+          </div>
+          <div class="hero-image">
+            <div class="image-placeholder">
+              <img
+                src="Gemini_Generated_Image_wkn1f5wkn1f5wkn1.png"
+                alt="محمد أحمد عباس"
+                class="profile-img"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section id="about" class="about">
+        <div class="container">
+          <h2 class="section-title">نبذة عني</h2>
+          <div class="about-content reveal">
+            <div class="about-text">
+              <p>
+                أنا محمد، مطور ويب مصري شغوف بإنشاء تطبيقات ومواقع تفاعلية
+                ممتعة. أمتلك خبرة تزيد عن 3 سنوات في تطوير الويب، وأعمل باستمرار
+                على تطوير نفسي ومتابعة أحدث تقنيات التطوير.
+              </p>
+              <p>
+                أؤمن بأن البرمجة ليست مجرد أكواد، بل لغة إبداع نصنع بها حلولاً
+                تؤثر في حياة الناس. هدفي تصميم تجارب مستخدم سلسة وجذابة.
+              </p>
+              <p>
+                خارج العمل، أهوى المساهمة في المشاريع مفتوحة المصدر، وأحب
+                القراءة وكرة القدم.
+              </p>
+            </div>
+            <div class="about-info">
+              <div class="info-item">
+                <span class="info-label">الاسم:</span
+                ><span>محمد أحمد عباس</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">البريد:</span
+                ><span id="email-copy"
+                  >mohamed9abbass@gmail.com
+                  <i
+                    class="far fa-copy"
+                    style="cursor: pointer; margin-right: 8px"
+                    id="copyEmailBtn"
+                  ></i
+                ></span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">المكان:</span
+                ><span>الإسكندرية، مصر</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">التوفر:</span
+                ><span>متفرغ لمشاريع جديدة 🚀</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section id="skills" class="skills">
+        <div class="container">
+          <h2 class="section-title">مهاراتي التقنية</h2>
+          <div class="skills-container">
+            <div class="skill-category reveal">
+              <h3>تطوير الويب</h3>
+              <div class="skill">
+                <span class="skill-name">HTML5/CSS3</span>
+                <div class="skill-bar">
+                  <div class="skill-level" data-skill="90"></div>
+                </div>
+              </div>
+              <div class="skill">
+                <span class="skill-name">JavaScript (ES6+)</span>
+                <div class="skill-bar">
+                  <div class="skill-level" data-skill="85"></div>
+                </div>
+              </div>
+              <div class="skill">
+                <span class="skill-name">React.js</span>
+                <div class="skill-bar">
+                  <div class="skill-level" data-skill="75"></div>
+                </div>
+              </div>
+            </div>
+            <div class="skill-category reveal">
+              <h3>التصميم & UX</h3>
+              <div class="skill">
+                <span class="skill-name">UI/UX Design</span>
+                <div class="skill-bar">
+                  <div class="skill-level" data-skill="80"></div>
+                </div>
+              </div>
+              <div class="skill">
+                <span class="skill-name">Figma</span>
+                <div class="skill-bar">
+                  <div class="skill-level" data-skill="70"></div>
+                </div>
+              </div>
+              <div class="skill">
+                <span class="skill-name">Adobe XD</span>
+                <div class="skill-bar">
+                  <div class="skill-level" data-skill="65"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects with filters -->
+      <section id="projects" class="projects">
+        <div class="container">
+          <h2 class="section-title">مشاريعي</h2>
+          <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">الكل</button>
+            <button class="filter-btn" data-filter="html-css">HTML/CSS</button>
+            <button class="filter-btn" data-filter="js">JavaScript</button>
+          </div>
+          <div class="projects-grid" id="projects-container"></div>
+        </div>
+      </section>
+      <!-- ========== كود QR والتحميل المباشر والتطبيق (جديد بالكامل) ========== -->
+
+      <!-- إضافة مكتبة QR Code -->
+      <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+
+      <!-- قسم HTML للـ QR - ضعه في المكان المناسب في الصفحة -->
+      <section
+        id="new-qr-section"
+        style="
+          padding: 3rem 0;
+          background: var(--bg-secondary);
+          margin: 2rem 0;
+          border-radius: 32px;
+        "
+      >
+        <div class="container">
+          <h2 class="section-title" style="text-align: center">
+            📲 حمل التطبيق أو السيرة الذاتية
+          </h2>
+          <div
+            style="
+              display: flex;
+              flex-wrap: wrap;
+              justify-content: center;
+              gap: 2rem;
+              text-align: center;
+              margin-top: 2rem;
+            "
+          >
+            <!-- بطاقة PWA (تحميل التطبيق) -->
+            <div
+              style="
+                background: var(--bg-primary);
+                padding: 1.5rem;
+                border-radius: 28px;
+                box-shadow: var(--card-shadow);
+                min-width: 250px;
+              "
+            >
+              <div style="font-size: 3rem">📱</div>
+              <h3 style="margin: 1rem 0">تثبيت التطبيق (PWA)</h3>
+              <div
+                id="new-pwa-qr"
+                style="display: flex; justify-content: center; margin: 1rem 0"
+              ></div>
+              <button
+                id="new-install-pwa"
+                class="btn btn-primary"
+                style="width: 100%; margin-top: 0.5rem"
+              >
+                <i class="fas fa-download"></i> تحميل التطبيق
+              </button>
+              <p
+                style="
+                  font-size: 0.8rem;
+                  margin-top: 0.5rem;
+                  color: var(--text-secondary);
+                "
+              >
+                امسح الكود أو اضغط الزر
+              </p>
+            </div>
+
+            <!-- بطاقة السيرة الذاتية (PDF) -->
+            <div
+              style="
+                background: var(--bg-primary);
+                padding: 1.5rem;
+                border-radius: 28px;
+                box-shadow: var(--card-shadow);
+                min-width: 250px;
+              "
+            >
+              <div style="font-size: 3rem">📄</div>
+              <h3 style="margin: 1rem 0">السيرة الذاتية (CV)</h3>
+              <div
+                id="new-cv-qr"
+                style="display: flex; justify-content: center; margin: 1rem 0"
+              ></div>
+              <button
+                id="new-download-cv"
+                class="btn btn-primary"
+                style="width: 100%; margin-top: 0.5rem"
+              >
+                <i class="fas fa-download"></i> تحميل مباشر PDF
+              </button>
+              <p
+                style="
+                  font-size: 0.8rem;
+                  margin-top: 0.5rem;
+                  color: var(--text-secondary);
+                "
+              >
+                نسخة محدثة 2026
+              </p>
+            </div>
+
+            <!-- بطاقة المشاركة -->
+            <div
+              style="
+                background: var(--bg-primary);
+                padding: 1.5rem;
+                border-radius: 28px;
+                box-shadow: var(--card-shadow);
+                min-width: 250px;
+              "
+            >
+              <div style="font-size: 3rem">🔗</div>
+              <h3 style="margin: 1rem 0">مشاركة الموقع</h3>
+              <div
+                id="new-share-qr"
+                style="display: flex; justify-content: center; margin: 1rem 0"
+              ></div>
+              <button
+                id="new-share-btn"
+                class="btn btn-primary"
+                style="width: 100%; margin-top: 0.5rem"
+              >
+                <i class="fas fa-share-alt"></i> مشاركة الرابط
+              </button>
+              <p
+                style="
+                  font-size: 0.8rem;
+                  margin-top: 0.5rem;
+                  color: var(--text-secondary);
+                "
+              >
+                شارك الموقع مع أصدقائك
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Contact -->
+      <section id="contact" class="contact">
+        <div class="container contact-container">
+          <div class="contact-info reveal">
+            <h3>دعنا نتواصل!</h3>
+            <p>أنا متحمس لمناقشة أفكارك الجديدة أو أي فرصة تعاون.</p>
+            <div class="contact-item">
+              <i class="fas fa-envelope"></i
+              ><span>mohamed9abbass@gmail.com</span
+              ><i
+                class="far fa-copy"
+                style="margin-right: 10px; cursor: pointer"
+                id="copyEmailContact"
+              ></i>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-phone-alt"></i><span>+20 122 508 9605</span>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-map-marker-alt"></i><span>الإسكندرية , مصر</span>
+            </div>
+            <div class="social-links">
+              <a
+                href="https://www.facebook.com/mohamed.abbas.58679"
+                target="_blank"
+                ><i class="fab fa-facebook-f"></i
+              ></a>
+              <a href="https://www.instagram.com/taboulaai/" target="_blank"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a href="https://github.com/Mohamed2011abbass" target="_blank"
+                ><i class="fab fa-github"></i
+              ></a>
+              <a href="https://wa.me/201022642161" target="_blank"
+                ><i class="fab fa-whatsapp"></i
+              ></a>
+            </div>
+          </div>
+          <form class="contact-form" id="advanced-contact-form">
+            <div class="form-group">
+              <label>الاسم</label
+              ><input
+                type="text"
+                id="contact-name"
+                required
+                placeholder="أدخل اسمك"
+              />
+            </div>
+            <div class="form-group">
+              <label>البريد الإلكتروني</label
+              ><input
+                type="email"
+                id="contact-email"
+                required
+                placeholder="بريدك الإلكتروني"
+              />
+            </div>
+            <div class="form-group">
+              <label>الرسالة</label
+              ><textarea
+                rows="4"
+                id="contact-msg"
+                required
+                placeholder="أكتب رسالتك هنا..."
+              ></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">
+              إرسال الرسالة <i class="fas fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <div class="back-to-top" id="backToTopBtn">
+      <i class="fas fa-arrow-up"></i>
+    </div>
+    <div id="toastMessage" class="toast-msg"></div>
+
+    <div class="chatbot-container">
+      <div class="chatbot-toggle" id="chatbotToggle">
+        <i class="fas fa-comment-dots"></i>
+      </div>
+      <div class="chatbot-window" id="chatbotWindow">
+        <div class="chatbot-header">
+          <h3><i class="fas fa-robot"></i> مساعد محمد الافتراضي</h3>
+          <span class="chatbot-close" id="chatbotClose">&times;</span>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+          <div class="message bot-message">
+            👋 أهلاً بك في موقعي! أنا المساعد الذكي لمحمد. اسألني عن أي حاجة: 📌
+            الخدمات | 📞 التواصل | 💼 المشاريع | 🎓 المهارات
+          </div>
+        </div>
+        <div class="chatbot-input-area">
+          <input
+            type="text"
+            id="chatbotInput"
+            placeholder="اكتب رسالتك هنا..."
+            autocomplete="off"
+          />
+          <button id="chatbotSend">
+            <i class="fas fa-paper-plane"></i> إرسال
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- زر قراءة النص بصوت عالٍ -->
+    <button
+      id="speak-btn"
+      class="btn btn-secondary"
+      style="
+        position: fixed;
+        bottom: 100px;
+        right: 25px;
+        z-index: 100;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        padding: 0;
+      "
+    >
+      <i class="fas fa-volume-up"></i>
+    </button>
+
+    <footer class="footer">
+      <div class="container">
+        <p>© 2026 محمد أحمد عباس - جميع الحقوق محفوظة ✨</p>
+      </div>
+    </footer>
+
+    <script>
+      // Projects Data
+      const projectsData = [
+        {
+          title: "Nike Store",
+          desc: "تصميم موقع Nike احترافي، متجاوب، مع تجربة مستخدم فريدة.",
+          tech: "html-css",
+          img: "Nike.PNG",
+          link: "https://mohamed2011abbass.github.io/NIKE-/",
+          tags: ["HTML", "CSS", "JS"],
+        },
+        {
+          title: "Athkarak",
+          desc: "موقع ديني شامل يحتوي على أذكار، قرآن وأحاديث.",
+          tech: "js",
+          img: "regilion.PNG",
+          link: "https://mohamed2011abbass.github.io/The-way-to-heaven/",
+          tags: ["HTML", "JS"],
+        },
+        {
+          title: "Educational Platform",
+          desc: "منصة تعليمية تفاعلية مع دروس وألعاب.",
+          tech: "html-css",
+          img: "platform.PNG",
+          link: "https://mohamed2011abbass.github.io/Platform/",
+          tags: ["HTML", "CSS", "JS"],
+        },
+      ];
+      function renderProjects(filter = "all") {
+        const container = document.getElementById("projects-container");
+        if (!container) return;
+        let filtered = projectsData.filter((p) =>
+          filter === "all" ? true : p.tech === filter,
+        );
+        container.innerHTML = filtered
+          .map(
+            (proj) => `
+            <div class="project-card reveal">
+                <div class="project-image"><img src="${proj.img}" alt="${proj.title}"></div>
+                <div class="project-info">
+                    <h3>${proj.title}</h3>
+                    <p>${proj.desc}</p>
+                    <div class="project-technologies">${proj.tags.map((t) => `<span>${t}</span>`).join("")}</div>
+                    <a href="${proj.link}" class="project-link" target="_blank">عرض المشروع <i class="fas fa-arrow-left"></i></a>
+                </div>
+            </div>
+        `,
+          )
+          .join("");
+        observeReveal();
+      }
+
+      // Typewriter effect
+      const typedSpan = document.querySelector(".typed-text");
+      const fullName = "محمد أحمد عباس";
+      let i = 0;
+      function typeWriter() {
+        if (i < fullName.length) {
+          typedSpan.innerHTML += fullName.charAt(i);
+          i++;
+          setTimeout(typeWriter, 100);
+        } else {
+          typedSpan.style.borderLeft = "none";
+        }
+      }
+
+      // Dark mode
+      const themeCheck = document.getElementById("theme-checkbox");
+      const body = document.body;
+      if (localStorage.getItem("theme") === "dark") {
+        body.setAttribute("data-theme", "dark");
+        if (themeCheck) themeCheck.checked = true;
+      }
+      if (themeCheck) {
+        themeCheck.addEventListener("change", function () {
+          if (this.checked) {
+            body.setAttribute("data-theme", "dark");
+            localStorage.setItem("theme", "dark");
+          } else {
+            body.removeAttribute("data-theme");
+            localStorage.setItem("theme", "light");
+          }
+        });
+      }
+
+      // Mobile menu
+      const hamburger = document.getElementById("hamburger");
+      const navMenu = document.getElementById("nav-menu");
+      if (hamburger) {
+        hamburger.addEventListener("click", () => {
+          navMenu.classList.toggle("active");
+        });
+        document
+          .querySelectorAll(".nav-link")
+          .forEach((link) =>
+            link.addEventListener("click", () =>
+              navMenu.classList.remove("active"),
+            ),
+          );
+      }
+
+      // Skill bars animation
+      function animateSkills() {
+        document.querySelectorAll(".skill-level").forEach((level) => {
+          const percent = level.getAttribute("data-skill");
+          if (percent) level.style.width = percent + "%";
+        });
+      }
+
+      // Scroll reveal
+      function observeReveal() {
+        const reveals = document.querySelectorAll(".reveal");
+        reveals.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight - 100) el.classList.add("active");
+          else el.classList.remove("active");
+        });
+      }
+
+      let skillsAnimated = false;
+      function checkSkillsScroll() {
+        const skillsSec = document.getElementById("skills");
+        if (skillsSec && !skillsAnimated) {
+          const rect = skillsSec.getBoundingClientRect();
+          if (rect.top < window.innerHeight - 100) {
+            animateSkills();
+            skillsAnimated = true;
+          }
+        }
+        observeReveal();
+      }
+
+      // Toast message
+      function showToast(message, isError = false) {
+        const toast = document.getElementById("toastMessage");
+        toast.textContent = message;
+        toast.style.background = isError ? "#e74c3c" : "var(--primary-color)";
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 3000);
+      }
+
+      // Copy Email
+      function copyEmailToClipboard(email) {
+        navigator.clipboard
+          .writeText(email)
+          .then(() => showToast("📧 تم نسخ البريد الإلكتروني بنجاح!"))
+          .catch(() => showToast("حدث خطأ", true));
+      }
+
+      // Back to top
+      const backBtn = document.getElementById("backToTopBtn");
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 400) backBtn.classList.add("show");
+        else backBtn.classList.remove("show");
+        checkSkillsScroll();
+      });
+      if (backBtn)
+        backBtn.addEventListener("click", () =>
+          window.scrollTo({ top: 0, behavior: "smooth" }),
+        );
+
+      // Form validation
+      const contactFormAdv = document.getElementById("advanced-contact-form");
+      if (contactFormAdv) {
+        contactFormAdv.addEventListener("submit", function (e) {
+          e.preventDefault();
+          const name = document.getElementById("contact-name").value.trim();
+          const email = document.getElementById("contact-email").value.trim();
+          const msg = document.getElementById("contact-msg").value.trim();
+          if (!name || !email || !msg) {
+            showToast("❌ الرجاء ملء جميع الحقول", true);
+            return;
+          }
+          if (!email.includes("@") || !email.includes(".")) {
+            showToast("📧 بريد إلكتروني غير صالح", true);
+            return;
+          }
+          showToast("✅ تم إرسال رسالتك! سأتواصل معك قريباً.");
+          contactFormAdv.reset();
+        });
+      }
+
+      // Copy email buttons
+      const copyBtns = document.querySelectorAll(
+        "#copyEmailBtn, #copyEmailContact",
+      );
+      copyBtns.forEach((btn) => {
+        btn.addEventListener("click", () =>
+          copyEmailToClipboard("mohamed9abbass@gmail.com"),
+        );
+      });
+
+      // Filter buttons
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderProjects(btn.getAttribute("data-filter"));
+        });
+      });
+
+      // Initial load
+      window.addEventListener("load", () => {
+        document.getElementById("preloader")?.classList.add("hide");
+        renderProjects("all");
+        typeWriter();
+        setTimeout(() => {
+          checkSkillsScroll();
+          observeReveal();
+        }, 300);
+      });
+      window.addEventListener("scroll", checkSkillsScroll);
+      window.addEventListener("resize", observeReveal);
+      observeReveal();
+
+      // ============================================
+      // CHATBOT DEVELOPED - SMART RESPONSES (نفس الكود السابق)
+      // ============================================
+
+      class SmartChatbot {
+        constructor() {
+          this.isOpen = false;
+          this.initElements();
+          this.initEventListeners();
+          this.responses = this.initResponses();
+        }
+
+        initElements() {
+          this.toggleBtn = document.getElementById("chatbotToggle");
+          this.window = document.getElementById("chatbotWindow");
+          this.closeBtn = document.getElementById("chatbotClose");
+          this.messagesContainer = document.getElementById("chatbotMessages");
+          this.input = document.getElementById("chatbotInput");
+          this.sendBtn = document.getElementById("chatbotSend");
+        }
+
+        initResponses() {
+          return {
+            default:
+              "🙂 شكراً لسؤالك! أنا هنا لمساعدتك. هل تود معرفة المزيد عن خدماتي أو مشاريعي؟",
+            keywords: {
+              "مرحب|اهلا|سلام|هلا":
+                "👋 أهلاً بك! أنا سعيد بزيارتك. كيف يمكنني مساعدتك اليوم؟",
+              "كيف حال|اخبارك":
+                "🎉 أنا بخير والحمد لله! وشكراً على سؤالك. كيف أقدر أخدمك؟",
+              "من انت|who are you":
+                "🤖 أنا المساعد الذكي لمحمد أحمد عباس، مطور الويب المحترف. اسألني عن أي شيء يخص الموقع أو الخدمات!",
+              "مين محمد|عرفني بمحمد":
+                "✨ محمد أحمد عباس - مطور ويب مبدع من مصر، خبرة 3+ سنوات في HTML/CSS/JS/React. يتميز بالتصميمات العصرية والتجارب التفاعلية!",
+              "خدمات|شغل ايه|بتقدم ايه":
+                "💼 خدماتي تشمل:\n🎨 تصميم واجهات مواقع احترافية\n📱 تطوير مواقع متجاوبة\n⚡ تحسين أداء المواقع\n🔧 برمجة تفاعلية مع JavaScript\nتواصل معي لمناقشة مشروعك!",
+              "السعر|تكلفة|بكام":
+                "💰 الأسعار تختلف حسب المشروع. تواصل معي عبر نموذج التواصل أو واتساب لتحديد احتياجاتك والحصول على عرض سعر مناسب!",
+              "تواصل|اتصل بيك|ازاي اتواصل":
+                "📞 للتواصل مع محمد:\n📧 البريد: mohamed9abbass@gmail.com\n📱 واتساب: +01225089605\n💬 يمكنك أيضاً استخدام نموذج التواصل في القسم المخصص!",
+              "واتساب|whatsapp":
+                "📱 واتساب محمد: +01225089605\nاضغط على أيقونة الواتساب في قسم التواصل للدردشة مباشرة!",
+              "ايميل|email|بريد":
+                "📧 البريد الإلكتروني: mohamed9abbass@gmail.com\nسأرد عليك في أقرب وقت ممكن!",
+              "مشاريع|شغلك|اعمالك":
+                "💻 من أبرز مشاريعي:\n🟡 Nike Store - متجر عصري\n🟢 Athkarak - منصة إسلامية\n🔵 Educational Platform - منصة تعليمية\nشوفهم في قسم المشاريع 👆",
+              "نايك|nike":
+                "🟡 مشروع Nike Store: موقع متجر بنكهة عصرية، متجاوب بالكامل، مع تأثيرات جذابة وتجربة مستخدم سلسة!",
+              "اذكار|athkarak":
+                "🟢 مشروع Athkarak: موقع ديني شامل يحتوي على أذكار، قرآن، أحاديث، وأسئلة دينية تفاعلية!",
+              "تعليمي|educational|platform":
+                "🔵 منصة تعليمية متكاملة: تحتوي على دروس، اختبارات، وألعاب تعليمية ممتعة!",
+              "مهارات|skills|بتعرف ايه":
+                "🎯 مهارات محمد التقنية:\n✅ HTML5/CSS3 - 90%\n✅ JavaScript (ES6+) - 85%\n✅ React.js - 75%\n✅ UI/UX Design - 80%\n✅ Figma - 70%",
+              "html|css":
+                "🎨 محمد محترف في HTML5 و CSS3، بيستخدم Flexbox و Grid ويبني تصاميم متجاوبة 100%!",
+              "javascript|js":
+                "⚡ محمد بيكتب JavaScript حديث (ES6+)، بيستخدم Async/Await, APIs, ويبني تفاعلات قوية!",
+              react:
+                "⚛️ محمد بيعمل تطبيقات React.js حديثة مع Hooks و Context API!",
+              "دارك مود|dark mode|الوضع الليلي":
+                "🌙 في زر左上角 (الشمال) فوق - اضغط عليه عشان تفعيل الوضع الليلي أو الفاتح! الموقع بيحفظ تفضيلك تلقائياً.",
+              "شكرا|thanks|متشكر":
+                "🙏 العفو! تشرفت بزيارتك. لو احتجت حاجة أنا موجود 😊",
+              "باي|مع السلامة|bye":
+                "👋 وداعاً! تشرفت بيك، أتشرف بزيارتك تاني في أي وقت 🚀",
+            },
+          };
+        }
+
+        processMessage(userMessage) {
+          const msg = userMessage.toLowerCase().trim();
+          for (let [pattern, response] of Object.entries(
+            this.responses.keywords,
+          )) {
+            const regex = new RegExp(pattern, "i");
+            if (regex.test(msg)) return response;
+          }
+          if (msg.includes("اسم") || msg.includes("اسمك"))
+            return "🤖 اسمي 'مساعد محمد'، أنا هنا لخدمتك! 😊";
+          return this.responses.default;
+        }
+
+        addMessage(text, isUser = false) {
+          const messageDiv = document.createElement("div");
+          messageDiv.className = `message ${isUser ? "user-message" : "bot-message"}`;
+          messageDiv.innerHTML = text.replace(/\n/g, "<br>");
+          this.messagesContainer.appendChild(messageDiv);
+          this.messagesContainer.scrollTop =
+            this.messagesContainer.scrollHeight;
+        }
+
+        showTyping() {
+          const typingDiv = document.createElement("div");
+          typingDiv.className = "typing-indicator";
+          typingDiv.id = "typingIndicator";
+          typingDiv.innerHTML = "<span></span><span></span><span></span>";
+          this.messagesContainer.appendChild(typingDiv);
+          this.messagesContainer.scrollTop =
+            this.messagesContainer.scrollHeight;
+        }
+
+        hideTyping() {
+          const indicator = document.getElementById("typingIndicator");
+          if (indicator) indicator.remove();
+        }
+
+        async sendMessage() {
+          const message = this.input.value.trim();
+          if (!message) return;
+          this.addMessage(message, true);
+          this.input.value = "";
+          this.showTyping();
+          setTimeout(
+            () => {
+              this.hideTyping();
+              const reply = this.processMessage(message);
+              this.addMessage(reply, false);
+              this.saveConversation();
+            },
+            500 + Math.random() * 400,
+          );
+        }
+
+        saveConversation() {
+          const messages = [];
+          const msgElements =
+            this.messagesContainer.querySelectorAll(".message");
+          msgElements.forEach((el) => {
+            messages.push({
+              text: el.innerText,
+              isUser: el.classList.contains("user-message"),
+            });
+          });
+          if (messages.length > 20) messages.splice(0, messages.length - 20);
+          localStorage.setItem("chatHistory", JSON.stringify(messages));
+        }
+
+        loadConversation() {
+          const saved = localStorage.getItem("chatHistory");
+          if (saved) {
+            const messages = JSON.parse(saved);
+            this.messagesContainer.innerHTML = "";
+            messages.forEach((msg) => this.addMessage(msg.text, msg.isUser));
+          }
+        }
+
+        initEventListeners() {
+          this.toggleBtn.addEventListener("click", () => {
+            this.window.classList.toggle("active");
+            if (this.window.classList.contains("active")) this.input.focus();
+          });
+          this.closeBtn.addEventListener("click", () =>
+            this.window.classList.remove("active"),
+          );
+          this.sendBtn.addEventListener("click", () => this.sendMessage());
+          this.input.addEventListener("keypress", (e) => {
+            if (e.key === "Enter") this.sendMessage();
+          });
+          document.addEventListener("click", (e) => {
+            if (
+              !this.window.contains(e.target) &&
+              !this.toggleBtn.contains(e.target)
+            )
+              this.window.classList.remove("active");
+          });
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        window.chatbot = new SmartChatbot();
+      });
+
+      // ========== تسجيل Service Worker الخاص بـ PWA ==========
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker
+            .register("/sw.js")
+            .then((reg) =>
+              console.log("✅ Service Worker registered successfully", reg),
+            )
+            .catch((err) =>
+              console.error("❌ Service Worker registration failed:", err),
+            );
+        });
+      }
+      // ====================================================
+      // ===================== خلفية الجسيمات التفاعلية (Particle System) =====================
+      (function () {
+        // إعدادات الكانفس
+        const canvas = document.createElement("canvas");
+        canvas.id = "particle-canvas";
+        canvas.style.position = "fixed";
+        canvas.style.top = "0";
+        canvas.style.left = "0";
+        canvas.style.width = "100%";
+        canvas.style.height = "100%";
+        canvas.style.zIndex = "0";
+        canvas.style.pointerEvents = "none"; // عشان الماوس يمر عادي للأزرار
+        document.body.insertBefore(canvas, document.body.firstChild);
+
+        let ctx = canvas.getContext("2d");
+        let width, height;
+        let particles = [];
+        let mouse = { x: null, y: null, radius: 150 };
+
+        // تهيئة الجسيمات
+        function initParticles() {
+          resizeCanvas();
+          particles = [];
+          const particleCount = Math.min(
+            120,
+            Math.floor(window.innerWidth / 15),
+          );
+
+          for (let i = 0; i < particleCount; i++) {
+            particles.push({
+              x: Math.random() * width,
+              y: Math.random() * height,
+              radius: Math.random() * 3 + 1.5,
+              vx: (Math.random() - 0.5) * 0.5,
+              vy: (Math.random() - 0.5) * 0.5,
+              color: `hsl(${Math.random() * 60 + 40}, 75%, 60%)`, // ألوان ذهبية/برتقالية
+            });
+          }
+        }
+
+        // ضبط حجم الكانفس
+        function resizeCanvas() {
+          width = window.innerWidth;
+          height = window.innerHeight;
+          canvas.width = width;
+          canvas.height = height;
+        }
+
+        // رسم الجسيمات والخطوط
+        function animateParticles() {
+          if (!ctx) return;
+          ctx.clearRect(0, 0, width, height);
+
+          // تحديث مواقع الجسيمات وتطبيق تأثير الماوس
+          for (let p of particles) {
+            // تأثير الماوس (تنافر/جذب)
+            if (mouse.x && mouse.y) {
+              let dx = p.x - mouse.x;
+              let dy = p.y - mouse.y;
+              let dist = Math.hypot(dx, dy);
+
+              if (dist < mouse.radius) {
+                let angle = Math.atan2(dy, dx);
+                let force = (mouse.radius - dist) / mouse.radius;
+                // تنافر (يمكنك تغيير الإشارة إلى - عشان جذب)
+                p.vx += Math.cos(angle) * force * 0.3;
+                p.vy += Math.sin(angle) * force * 0.3;
+              }
+            }
+
+            // تحديث الموقع
+            p.x += p.vx;
+            p.y += p.vy;
+
+            // الخروج من الحواف والظهور من الجانب الآخر
+            if (p.x < 0) p.x = width;
+            if (p.x > width) p.x = 0;
+            if (p.y < 0) p.y = height;
+            if (p.y > height) p.y = 0;
+
+            // إضعاف السرعة تدريجياً
+            p.vx *= 0.99;
+            p.vy *= 0.99;
+
+            // رسم الجسيم
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+            ctx.fillStyle = p.color;
+            ctx.fill();
+          }
+
+          // رسم الخطوط بين الجسيمات المتقاربة
+          for (let i = 0; i < particles.length; i++) {
+            for (let j = i + 1; j < particles.length; j++) {
+              let dx = particles[i].x - particles[j].x;
+              let dy = particles[i].y - particles[j].y;
+              let distance = Math.hypot(dx, dy);
+
+              if (distance < 110) {
+                ctx.beginPath();
+                ctx.moveTo(particles[i].x, particles[i].y);
+                ctx.lineTo(particles[j].x, particles[j].y);
+
+                // العتامة تتناسب مع المسافة
+                let opacity = (1 - distance / 110) * 0.5;
+                ctx.strokeStyle = `rgba(255, 215, 0, ${opacity})`; // لون ذهبي
+                ctx.lineWidth = 0.8;
+                ctx.stroke();
+              }
+            }
+          }
+
+          requestAnimationFrame(animateParticles);
+        }
+
+        // أحداث الماوس
+        function handleMouseMove(e) {
+          mouse.x = e.clientX;
+          mouse.y = e.clientY;
+        }
+
+        function handleMouseLeave() {
+          mouse.x = null;
+          mouse.y = null;
+        }
+
+        // بدء التشغيل
+        window.addEventListener("resize", () => {
+          resizeCanvas();
+          initParticles();
+        });
+
+        document.addEventListener("mousemove", handleMouseMove);
+        document.addEventListener("mouseleave", handleMouseLeave);
+
+        // بدء كل شيء
+        initParticles();
+        animateParticles();
+      })();
+      // ========== Page Transitions Advanced ==========
+      (function () {
+        // إنشاء عنصر التغطية
+        const overlay = document.createElement("div");
+        overlay.className = "transition-overlay";
+        document.body.appendChild(overlay);
+
+        // تطبيق التأثير على جميع الروابط الداخلية
+        const allLinks = document.querySelectorAll(
+          'a[href^="#"], a[href^="index"], a[href^="./"], a[href^="/"]',
+        );
+
+        allLinks.forEach((link) => {
+          link.addEventListener("click", function (e) {
+            const href = this.getAttribute("href");
+            if (
+              href &&
+              href !== "#" &&
+              !href.startsWith("http") &&
+              !href.startsWith("https")
+            ) {
+              e.preventDefault();
+              overlay.classList.add("active");
+
+              setTimeout(() => {
+                window.location.href = href;
+              }, 400);
+            }
+          });
+        });
+
+        // عند تحميل الصفحة الجديدة، أضف تأثير الظهور
+        document.body.classList.add("page-transition");
+        setTimeout(() => {
+          document.body.classList.remove("page-transition");
+        }, 500);
+
+        // إزالة التغطية بعد التحميل
+        window.addEventListener("load", () => {
+          setTimeout(() => {
+            overlay.classList.remove("active");
+          }, 100);
+        });
+      })();
+      // ========== حماية المحتوى من النسخ (قابلة للتعطيل) ==========
+      (function () {
+        // اجعل الحماية اختيارية: true = تفعيل، false = تعطيل
+        const ENABLE_COPY_PROTECTION = true; // غير إلى false لتعطيل الحماية
+
+        if (!ENABLE_COPY_PROTECTION) return;
+
+        // منع النقر بزر الماوس الأيمن
+        document.addEventListener("contextmenu", function (e) {
+          e.preventDefault();
+          showToast(
+            "🔒 حقوق الملكية محفوظة، يمكنك التواصل معي لاستخدام المحتوى",
+            false,
+          );
+          return false;
+        });
+
+        // منع اختصار Ctrl+C و Ctrl+X و Ctrl+V
+        document.addEventListener("keydown", function (e) {
+          if (
+            e.ctrlKey &&
+            (e.key === "c" ||
+              e.key === "C" ||
+              e.key === "x" ||
+              e.key === "X" ||
+              e.key === "v" ||
+              e.key === "V")
+          ) {
+            e.preventDefault();
+            showToast(
+              "📋 النسخ محمي، يرجى التواصل مع المطور للحصول على المحتوى",
+              false,
+            );
+            return false;
+          }
+        });
+
+        // منع سحب الصور والنصوص
+        document.querySelectorAll("img, p, h1, h2, h3, span").forEach((el) => {
+          el.addEventListener("dragstart", (e) => {
+            e.preventDefault();
+            return false;
+          });
+        });
+
+        // إضافة توقيع مخفي في النص عند محاولة النسخ (اختياري)
+        document.addEventListener("copy", function (e) {
+          e.preventDefault();
+          const signature =
+            "\n\n© محمد أحمد عباس | جميع الحقوق محفوظة - تم نسخ هذا المحتوى بشكل غير قانوني";
+          const selection = window.getSelection().toString();
+          e.clipboardData.setData("text/plain", selection + signature);
+          showToast("⚠️ تمت إضافة توقيع حقوق الملكية تلقائياً", false);
+        });
+
+        function showToast(msg, isErr) {
+          const toast = document.getElementById("toastMessage");
+          if (toast) {
+            toast.textContent = msg;
+            toast.style.background = isErr ? "#e74c3c" : "var(--primary-color)";
+            toast.classList.add("show");
+            setTimeout(() => toast.classList.remove("show"), 2500);
+          }
+        }
+      })();
+      // ========== تحويل النص إلى كلام (Text to Speech)==========
+      (function () {
+        const speakBtn = document.getElementById("speak-btn");
+        if (!speakBtn) return;
+
+        let isSpeaking = false;
+        let currentUtterance = null;
+
+        // النصوص التي سيتم قراءتها (يمكنك تخصيصها)
+        function getTextToSpeak() {
+          const sections = document.querySelectorAll(
+            ".hero-description, .about-text p, .skill-category h3, .project-info p",
+          );
+          let fullText = "";
+          sections.forEach((section) => {
+            fullText += section.innerText + " ";
+          });
+          return (
+            fullText ||
+            "مرحباً بك في موقع محمد أحمد عباس، مطور ويب مبدع. استكشف مشاريعي ومهاراتي وتواصل معي."
+          );
+        }
+
+        speakBtn.addEventListener("click", function () {
+          if ("speechSynthesis" in window) {
+            if (isSpeaking) {
+              // إيقاف القراءة
+              window.speechSynthesis.cancel();
+              isSpeaking = false;
+              speakBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+              speakBtn.style.background = "var(--bg-secondary)";
+              showToast("⏹️ تم إيقاف القراءة", false);
+            } else {
+              // بدء القراءة
+              const text = getTextToSpeak();
+              currentUtterance = new SpeechSynthesisUtterance(text);
+              currentUtterance.lang = "ar-SA"; // اللغة العربية
+              currentUtterance.rate = 0.9; // سرعة القراءة
+              currentUtterance.pitch = 1;
+              currentUtterance.volume = 1;
+
+              currentUtterance.onend = () => {
+                isSpeaking = false;
+                speakBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+                speakBtn.style.background = "var(--bg-secondary)";
+              };
+
+              window.speechSynthesis.speak(currentUtterance);
+              isSpeaking = true;
+              speakBtn.innerHTML = '<i class="fas fa-stop"></i>';
+              speakBtn.style.background = "#e74c3c";
+              showToast("🔊 جاري قراءة المحتوى...", false);
+            }
+          } else {
+            showToast("❌ متصفحك لا يدعم خاصية تحويل النص إلى كلام", true);
+          }
+        });
+
+        function showToast(msg, isErr) {
+          const toast = document.getElementById("toastMessage");
+          if (toast) {
+            toast.textContent = msg;
+            toast.style.background = isErr ? "#e74c3c" : "var(--primary-color)";
+            toast.classList.add("show");
+            setTimeout(() => toast.classList.remove("show"), 2500);
+          }
+        }
+      })();
+      (function () {
+        // ==================== إنشاء QR Codes ====================
+        const currentUrl = window.location.href;
+
+        // رابط السيرة الذاتية (PDF) - غيّر هذا الرابط إلى رابط ملفك الحقيقي
+        const cvPdfUrl =
+          "https://mohamed2011abbass.github.io/cv-mohamed-abbas.pdf";
+
+        // QR Code للـ PWA
+        const pwaQrDiv = document.getElementById("new-pwa-qr");
+        if (pwaQrDiv && typeof QRCode !== "undefined") {
+          new QRCode(pwaQrDiv, {
+            text: currentUrl,
+            width: 140,
+            height: 140,
+            colorDark: "#000000",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H,
+          });
+        }
+
+        // QR Code للسيرة الذاتية
+        const cvQrDiv = document.getElementById("new-cv-qr");
+        if (cvQrDiv && typeof QRCode !== "undefined") {
+          new QRCode(cvQrDiv, {
+            text: cvPdfUrl,
+            width: 140,
+            height: 140,
+            colorDark: "#000000",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H,
+          });
+        }
+
+        // QR Code للمشاركة
+        const shareQrDiv = document.getElementById("new-share-qr");
+        if (shareQrDiv && typeof QRCode !== "undefined") {
+          new QRCode(shareQrDiv, {
+            text: currentUrl,
+            width: 140,
+            height: 140,
+            colorDark: "#000000",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H,
+          });
+        }
+
+        // ==================== تحميل السيرة الذاتية (PDF) ====================
+        const downloadBtn = document.getElementById("new-download-cv");
+        if (downloadBtn) {
+          downloadBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+
+            // طريقة التحميل المباشر
+            const link = document.createElement("a");
+            link.href = cvPdfUrl;
+            link.download = "Mohamed_Abbas_CV.pdf";
+            link.target = "_blank";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            // إشعار
+            showNewToast("📄 جاري تحميل السيرة الذاتية...");
+          });
+        }
+
+        // ==================== تثبيت التطبيق (PWA) ====================
+        let deferredPrompt = null;
+        const installPwaBtn = document.getElementById("new-install-pwa");
+
+        // الاستماع لحدث التثبيت من المتصفح
+        window.addEventListener("beforeinstallprompt", (e) => {
+          e.preventDefault();
+          deferredPrompt = e;
+          if (installPwaBtn) {
+            installPwaBtn.style.display = "flex";
+            installPwaBtn.innerHTML =
+              '<i class="fas fa-download"></i> تثبيت التطبيق';
+          }
+        });
+
+        // عند الضغط على زر التثبيت
+        if (installPwaBtn) {
+          installPwaBtn.addEventListener("click", async () => {
+            if (deferredPrompt) {
+              deferredPrompt.prompt();
+              const { outcome } = await deferredPrompt.userChoice;
+              if (outcome === "accepted") {
+                showNewToast("✅ تم تثبيت التطبيق بنجاح!");
+              } else {
+                showNewToast("❌ تم إلغاء التثبيت", true);
+              }
+              deferredPrompt = null;
+            } else {
+              showNewToast(
+                "📱 اضغط على القائمة (النقاط الثلاث) ثم اختر 'تثبيت التطبيق'",
+              );
+            }
+          });
+        }
+
+        // ==================== مشاركة الموقع ====================
+        const shareBtn = document.getElementById("new-share-btn");
+        if (shareBtn) {
+          shareBtn.addEventListener("click", async () => {
+            if (navigator.share) {
+              try {
+                await navigator.share({
+                  title: "محمد أحمد عباس | مطور ويب",
+                  text: "تعرف على مشاريعي ومهاراتي ك مطور ويب مبدع",
+                  url: currentUrl,
+                });
+                showNewToast("✅ تمت المشاركة بنجاح!");
+              } catch (err) {
+                if (err.name !== "AbortError") {
+                  showNewToast("❌ حدث خطأ أثناء المشاركة", true);
+                }
+              }
+            } else {
+              // نسخ الرابط
+              try {
+                await navigator.clipboard.writeText(currentUrl);
+                showNewToast("🔗 تم نسخ رابط الموقع! يمكنك مشاركته الآن");
+              } catch (err) {
+                showNewToast("❌ فشل نسخ الرابط", true);
+              }
+            }
+          });
+        }
+
+        // ==================== دالة الإشعارات ====================
+        function showNewToast(message, isError = false) {
+          // البحث عن توست موجود أو إنشاء واحد جديد
+          let toast = document.getElementById("new-toast-message");
+          if (!toast) {
+            toast = document.createElement("div");
+            toast.id = "new-toast-message";
+            toast.style.cssText = `
+          position: fixed;
+          bottom: 30px;
+          right: 30px;
+          background: var(--primary-color, #ffd700);
+          color: #1e2a3a;
+          padding: 12px 24px;
+          border-radius: 40px;
+          font-weight: bold;
+          box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+          z-index: 9999;
+          transform: translateX(200%);
+          transition: 0.3s;
+        `;
+            document.body.appendChild(toast);
+          }
+
+          toast.textContent = message;
+          toast.style.background = isError
+            ? "#e74c3c"
+            : "var(--primary-color, #ffd700)";
+          toast.style.color = isError ? "white" : "#1e2a3a";
+          toast.classList.add("show");
+          toast.style.transform = "translateX(0)";
+
+          setTimeout(() => {
+            toast.style.transform = "translateX(200%)";
+          }, 3000);
+        }
+
+        // إشعار عند تثبيت التطبيق
+        window.addEventListener("appinstalled", () => {
+          showNewToast("🎉 شكراً لتثبيت التطبيق!");
+          if (installPwaBtn) {
+            installPwaBtn.style.display = "none";
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
